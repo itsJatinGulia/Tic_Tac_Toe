@@ -1,38 +1,133 @@
-.App {
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Title */
+.title {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: #2c738d;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  letter-spacing: 2px;
+  font-weight: bold;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Board container */
+.board {
+  padding: 24px;
+  background: #020617;
+  border-radius: 20px;
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px #1e293b;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Rows */
+.row {
   display: flex;
-  flex-direction: column;
+}
+
+.x-color {
+  color: #38bdf8; /* Blue */
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+.o-color {
+  color: #f43f5e; /* Red */
+  text-shadow: 0 0 12px rgba(244, 63, 94, 0.6);
+}
+/* Blocks */
+.block {
+  width: 100px;
+  height: 100px;
+  margin: 8px;
+
+  background: linear-gradient(145deg, #020617, #020617);
+  border: 2px solid #334155;
+  border-radius: 16px;
+
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+
+  font-size: 56px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  color: rgb(224, 193, 152);
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+/* Reset button */
+.reset-btn {
+  margin-bottom: 20px;
+  padding: 12px 28px;
+
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  border: none;
+  border-radius: 999px;
+
+  color: #020617;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  margin-top: 20px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-.App-link {
-  color: #61dafb;
+/* Hover */
+.reset-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.5);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Click */
+.reset-btn:active {
+  transform: scale(0.96);
+}
+
+/* Hover */
+.block:hover {
+  transform: scale(1.06);
+  border-color: #64748b;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.7);
+}
+
+/* Click */
+.block:active {
+  transform: scale(0.95);
+}
+
+/* X and O colors (SAFE way) */
+
+
+/* Responsive */
+@media (max-width: 500px) {
+  .block {
+    width: 80px;
+    height: 80px;
+    font-size: 44px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .title {
+    font-size: 36px;
   }
 }
